@@ -25,8 +25,49 @@
             <a href="mailto:devorbit404@gmail.com" class="link-btn">
                 <i class="fa-solid fa-envelope"></i> Contact Me
             </a>
+             <div class="share-section">
+                <button id="share-btn" class="link-btn">
+                    <i class="fa-solid fa-share-nodes"></i> Share Profile
+                </button>
+            </div>
         </div>
     </div>
+    <script>
+        // 1. Target the button in the HTML using its ID
+        const shareBtn = document.getElementById('share-btn');
+
+        // 2. Add an event listener to listen for a 'click'
+        shareBtn.addEventListener('click', function() {
+            
+            // 3. The exact live URL you want to copy
+            const profileUrl = 'https://devorbit-x.github.io/portfolio-bio/';
+
+            // 4. Create a temporary input to copy the text (Standard web trick for copying!)
+            const tempInput = document.createElement('input');
+            tempInput.value = profileUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy'); // Executes the copy command
+            document.body.removeChild(tempInput); // Clean up the temp input
+
+            // 5. Visual Feedback: Store the original button HTML so we can put it back later
+            const originalHTML = shareBtn.innerHTML;
+
+            // Change button to look like a success message
+            shareBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            shareBtn.style.backgroundColor = '#10b981'; // Green success color
+            shareBtn.style.color = '#ffffff';
+            shareBtn.style.borderColor = '#10b981';
+
+            // 6. Reset the button after 2000 milliseconds (2 seconds)
+            setTimeout(() => {
+                shareBtn.innerHTML = originalHTML; // Put the text back
+                shareBtn.style.backgroundColor = ''; // Remove inline styles so CSS takes over again
+                shareBtn.style.color = '';
+                shareBtn.style.borderColor = '';
+            }, 2000);
+            });
+    </script>
 </body>
 
 </html>
