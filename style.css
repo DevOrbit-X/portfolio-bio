@@ -82,3 +82,9 @@ h1 {
     box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3); /* Adds a colored glow */
     border-color: #38bdf8;
 }
+.share-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center; 
+}
